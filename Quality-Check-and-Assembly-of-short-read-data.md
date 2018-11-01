@@ -22,11 +22,11 @@ Check the sizes of the files.
 As you notice there is a spelling error in the name of the second file.  
 	 Correct it so they are named in the same way.  
 
-Uncompress the file “Test1.fastq.gz”.  
+Uncompress the file `Test1.fastq.gz`.  
 How big is it now? View the file to see what it looks like.  
 How many sequences are there in the file?  
 
-HINT: Commands you can use to solve the above: mkdir, cp, ls, mv, gunzip, more/less, wc  
+HINT: Commands you can use to solve the above: `mkdir, cp, ls, mv, gunzip, more/less, wc.` If you need a calculator to figure out how many sequences there are in the file you can use the command `bc`. 
 HINT: Remember that you can use the "man" command.  
 
 
