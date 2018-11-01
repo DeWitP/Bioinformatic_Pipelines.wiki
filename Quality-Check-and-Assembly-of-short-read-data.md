@@ -9,13 +9,13 @@
 ## Checking of data quality  
 Use "qlogin" to log in to one of the compute nodes as you learned yesterday.   
 Before we start the actual quality check:  
-Make a folder under `/nobackup/dataXX` (give it the same name as your username) where you keep your own files.   
+Make a folder under `/proj/data19/pipelines2018` (give it the same name as your username) where you keep your own files.   
 
 Copy the files:  
-“Test1.fastq.gz”  
-“Tst2.fastq.gz”  
+`Test1.fastq.gz`  
+`Tst2.fastq.gz`  
 
-from “/nobackup/data19/pierre/pipelines2018/QC_trimming_and_assembly/” to your own folder.  
+from `/proj/data19/pierre/pipelines2018/QC_trimming_and_assembly/` to your own folder.  
 
 Check the sizes of the files.  
 
