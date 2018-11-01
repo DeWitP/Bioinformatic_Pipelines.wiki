@@ -14,13 +14,12 @@ Make a folder under `/nobackup/dataXX` (give it the same name as your username) 
 Copy the files:  
 “Test1.fastq.gz”  
 “Tst2.fastq.gz”  
-“Test3.fastq.gz”  
 
-from “/nobackup/dataXX/QC_trimming_and_assembly/” to your own folder.  
+from “/nobackup/data19/pierre/pipelines2018/QC_trimming_and_assembly/” to your own folder.  
 
 Check the sizes of the files.  
 
-As you notice there is a speling eror in the name of the second file.  
+As you notice there is a spelling error in the name of the second file.  
 	 Correct it so they are named in the same way.  
 
 Uncompress the file “Test1.fastq.gz”.  
@@ -55,7 +54,7 @@ First test, simply run fastqc on the file you unzipped above:
 
 Check what happened. Copy the resulting *.zip files to your local computer. Unzip them and inspect the results. 
 
-OK, let’s do the other test samples.  
+OK, let’s do the other test sample.  
 
 Fastqc can read the compressed files directly and understands “wildcards” so:  
 	
@@ -68,8 +67,8 @@ While it is running take some time to read through the help of “fastqc” to s
 Once samples are finished you can inspect and compare the results of the different datasets as you did before.
 
 How long are the reads?  
-Are all three samples sequenced with the same technology? 
-Did your own test of the number of sequences in the first file correspond to what fastqc report?   
+Are both samples sequenced with the same technology? 
+Did your own test of the number of sequences in the first file correspond to the fastqc report?   
 Based on this initial test, what kind of trimming would you suggest?    
 
 
@@ -136,10 +135,10 @@ Use the command "ln" to make links to your trimmed datasets and the data called 
 
 Let's inspect the file "assembly_template.config" first:
 
-    # Assembly config file template for SOAPdenovo to be used in pipelines 2017 course
+    # Assembly config file template for SOAPdenovo to be used in pipelines 2018 course
     # Optimal k is 68 according to an earlier preqc analysis.
     # Change according to test data
-    # Tomas Larsson 6 Nov 2017
+    # Pierre De Wit, 1 Nov 2018
 
     #maximal read length
     max_rd_len=
