@@ -76,7 +76,7 @@ Based on this initial test, what kind of trimming would you suggest?
 
 1. Make a new work directory for this data and call it something useful.  
 
-2. Copy the files: “Genomic1_fwd_short.fastq.gz” and “Genomic1_rev_short.fastq.gz” 
+2. Copy the files `Genomic1_fwd_short.fastq.gz` and `Genomic1_rev_short.fastq.gz` to your new directory. 
    These files are forward reads and reverse reads from the same sample. 
 
 3. Run fastqc on these two files.  
@@ -111,7 +111,7 @@ Find out how to run trimming on the dataset “Genomic1_fwd_short.fastq.gz” an
 Adjust settings based on your initial fastqc run.  
 This is one example how it might look (but check the help for trim_galore and change things if you like):
 
-    $ trim_galore -q 20 -a AGATCGGAAGAG -a2 AGATCGGAAGAG --paired --length 50 --retain_unpaired Genomic1_fwd_short.fastq Genomic1_rev_short.fastq
+    $ trim_galore -q 20 -a AGATCGGAAGAG -a2 AGATCGGAAGAG --paired --length 50 --retain_unpaired Genomic1_fwd_short.fastq.gz Genomic1_rev_short.fastq.gz
 
 
 Use fastqc on the resulting files to see what happened by comparing to the original files.  
@@ -124,11 +124,11 @@ Once you are done, keep them for tomorrow!
 
 ## Let's try to assemble the genomic data sets.
 You will use a de bruijn based assembler called SOAPdenovo.
-You should have a few template files needed for the assembly in the subfolder "assembly_templates".
+You should have a few template files needed for the assembly in the subfolder `assembly_templates`.
 
 Make a new folder to hold the files for your assembly.  
 Copy the template files here.
-Use the command "ln" to make links to your trimmed datasets and the data called “Genomic2_*_short.fastq.gz” already trimmed by me.
+Use the command `ln` to make links to your trimmed datasets and the data called `Genomic2_*_short.fastq.gz` that has already been trimmed.
 
     $ ln -s /path/to/trimmed/file
 
@@ -204,7 +204,7 @@ Make a sge script that look like this and call it "runSOAP.sge"
 
     #$ -cwd
     #$ -q Annotation-1
-    #$ -pe mpich 8
+    #$ -pe mpich 10
     #$ -S /bin/bash
 
     #Actual soap command follows here:
@@ -220,8 +220,6 @@ Once you are happy with the config file and the sge-script, use the command "qsu
 
 
 This may take a while...
-In the meantime let's talk about how to evaluate the results!
-
 
 ## Finally, let's evaluate the results.
 Soap will write quite some useful information on the assembly stats in the different log files.
