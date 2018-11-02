@@ -9,31 +9,21 @@
 ## Checking of data quality  
 Use "qlogin" to log in to one of the compute nodes as you learned yesterday.   
 Before we start the actual quality check:  
-Make a folder under `/proj/data19/pipelines2018` (give it the same name as your username) where you keep your own files.   
+Make a folder under `/proj/data19/pipelines2018` (give it the same name as your username) where you keep your own files.  
 
-Copy the files:  
-`Test1.fastq.gz`  
-`Tst2.fastq.gz`  
+In this assembly exercise we will use Illumina data from a bacteria (Kordia sp.) that has a genome size of 5,484,998 bp. For this species we have three paired end library datasets (average insert size 150, 300 and 650bp) and two mate pair datasets (average insert size 3000 and 6000 bp).
 
-from `/proj/data19/pierre/pipelines2018/QC_trimming_and_assembly/` to your own folder.  
+Create a subdirectory called `assembly`, and copy one of the paired end, and one of the mate pair, datasets (two files for each dataset) from `/proj/data19/pierre/pipelines2018/QC_trimming_and_assembly/Kordia` to this directory. 
 
-Check the sizes of the files.  
+Check the sizes of the compressed files, and also count the number of sequences in the files.  
 
-As you notice there is a spelling error in the name of the second file.  
-	 Correct it so they are named in the same way.  
-
-Uncompress the file `Test1.fastq.gz`.  
-How big is it now? View the file to see what it looks like.  
-How many sequences are there in the file?  
-
-HINT: Commands you can use to solve the above: `mkdir, cp, ls, mv, gunzip, more/less, wc.` If you need a calculator to figure out how many sequences there are in the file you can use the command `bc`. 
+HINT: Commands you can use to solve the tasks described above: `mkdir, cp, ls, mv, zcat, more/less, wc.` If you need a calculator to figure out how many sequences there are in the file you can use the command `bc`. 
 HINT: Remember that you can use the "man" command.  
 
 
 ## Running FastQC on some test sets  
 FastQC: https://www.bioinformatics.babraham.ac.uk/projects/fastqc/  
   
-
 Which fastqc?  
     
     $ which fastqc
@@ -48,26 +38,17 @@ What can it do?
 
 Want a GUI? It is also possible, but we want to avoid that from now on…  
 
-First test, simply run fastqc on the file you unzipped above:  
+First test, simply run fastqc on the Kordia sp. files you coped above:  
 
-    $ fastqc test1.fastq  
+    $ fastqc *fastq.gz  
 
 Check what happened. Copy the resulting *.zip files to your local computer. Unzip them and inspect the results. 
 
-OK, let’s do the other test sample.  
-
-Fastqc can read the compressed files directly and understands “wildcards” so:  
-	
-    $ fastqc *.fastq.gz  
-
-Should do the trick.  
-
 While it is running take some time to read through the help of “fastqc” to see what it can do.  
 
-Once samples are finished you can inspect and compare the results of the different datasets as you did before.
+Once samples are finished you can inspect and compare the results of the different datasets.
 
 How long are the reads?  
-Are both samples sequenced with the same technology? 
 Did your own test of the number of sequences in the first file correspond to the fastqc report?   
 Based on this initial test, what kind of trimming would you suggest?    
 
