@@ -1,5 +1,9 @@
 Welcome to the Bioinformatic_Pipelines wiki! Here, you will find some of the exercises used in the course.
 
+## Monday:
+
+[Exercises in UNIX and bash](https://github.com/The-Bioinformatics-Group/Learning_Unix/wiki/An-introduction-to-bioinformatic-tools-for-population-genomic-data-analysis,-November-2018)
+
 ## Tuesday:
 
 [Quality Control and Assembly](https://github.com/DeWitP/Bioinformatic_Pipelines/wiki/Quality-Check-and-Assembly-of-short-read-data)
