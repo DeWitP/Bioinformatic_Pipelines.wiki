@@ -1,5 +1,13 @@
-Welcome to the Bioinformatic_Pipelines wiki! Here, you will find exercises for the course.
+Welcome to the Bioinformatic_Pipelines wiki! Here, you will find some of the exercises used in the course.
 
-1. [Quality Control and Assembly](https://github.com/DeWitP/Bioinformatic_Pipelines/wiki/Quality-Check-and-Assembly-of-short-read-data)
+## Tuesday:
 
-2. 
+[Quality Control and Assembly](https://github.com/DeWitP/Bioinformatic_Pipelines/wiki/Quality-Check-and-Assembly-of-short-read-data)
+
+## Wednesday:
+
+[Mapping, counts and visualization](https://github.com/DeWitP/Bioinformatic_Pipelines/wiki/Mapping,-counts-and-visualization)
+
+[Variant detection](https://github.com/DeWitP/Bioinformatic_Pipelines/wiki/Variant-detection)
+
+[Introduction to differential gene expression](https://github.com/DeWitP/Bioinformatic_Pipelines/wiki/Introduction-to-differential-gene-expression) 
