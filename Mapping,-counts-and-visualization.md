@@ -29,7 +29,7 @@ Picard tools: http://picard.sourceforge.net/ : Java-based programs for manipulat
 ## Exercise
 
 1.  Open the BWAaln.sh script in nano, by typing:
-
+    
     $ nano ../scripts/BWAaln.sh
 
 The default parameters are currently set as:
