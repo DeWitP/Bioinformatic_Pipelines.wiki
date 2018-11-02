@@ -11,48 +11,55 @@ We will map the reads from each of your trimmed and clipped FASTQ files to the d
 
 ## Resources
 Burrows-Wheeler Aligner (BWA) – available at: http://bio-bwa.sourcefourge.net
+
 SAM file description - http://samtools.sourceforge.net/SAM1.pdf
+
 SAMtools - http://samtools.sourceforge.net/samtools.shtml
+
 Flicek, P, Birney, E. 2009. Sense from sequence reads: methods for alignment and assembly. Nature methods 6:S6-S12.
+
 Li, H, Durbin, R. 2009. Fast and accurate short read alignment with Burrows-Wheeler transform. Bioinformatics 25:1754-1760.
+
 Li H, Handsaker B, Wysoker A, Fennell T, Ruan J, Homer N, Marth G, Abecasis G, and Durbin R. 2009. The sequence alignment/map format and SAMtools. Bioinformatics 25: 2078-2079.
+
 Li, H, Ruan, J, Durbin, R. 2008. Mapping short DNA sequencing reads and calling variants using mapping quality scores. Genome research 18:1851-1858.
+
 Picard tools: http://picard.sourceforge.net/ : Java-based programs for manipulation of .sam and .bam files.
 
 ## Exercise
 
 1.  Open the BWAaln.sh script in nano, by typing:
 
-$ nano ../scripts/BWAaln.sh
+    $ nano ../scripts/BWAaln.sh
 
 The default parameters are currently set as:
 -n .01 -k 5 -l 30 -t 2
 You can change them to something else if you like.
 
-It is in many cases very useful to test the effects of the different parameters on the alignment. Parameters that you can specify in bwa are:
+It is in many cases very useful to test the effects of the different parameters on the alignment. 
+Parameters that you can specify in bwa are:
 
--n NUM 
-Maximum edit distance if the value is INT, or the fraction of missing alignments given 2% uniform base error rate if FLOAT. In the latter case, the maximum edit distance is automatically chosen for different read lengths. [0.04] 
--o INT 
-Maximum number of gap opens [1] 
--e INT 
-Maximum number of gap extensions, -1 for k-difference mode (disallowing long gaps) [-1] 
--d INT 
-Disallow a long deletion within INT bp towards the 3’-end [16] 
--i INT 
-Disallow an indel within INT bp towards the ends [5] 
--l INT 
-Take the first INT subsequence as seed. If INT is larger than the query sequence, seeding will be disabled. For long reads, this option is typically ranged from 25 to 35 for ‘-k 2’. [inf] 
--k INT 
-Maximum edit distance in the seed [2] 
--t INT 
-Number of threads (multi-threading mode) [1] 
--M INT 
-Mismatch penalty. BWA will not search for suboptimal hits with a score lower than (bestScore-misMsc). [3] 
--O INT 
-Gap open penalty [11] 
--E INT 
-Gap extension penalty [4] 
+-n NUM : Maximum edit distance if the value is INT, or the fraction of missing alignments given 2% uniform base error rate if FLOAT. In the latter case, the maximum edit distance is automatically chosen for different read lengths. [0.04] 
+
+-o INT : Maximum number of gap opens [1] 
+
+-e INT : Maximum number of gap extensions, -1 for k-difference mode (disallowing long gaps) [-1] 
+
+-d INT : Disallow a long deletion within INT bp towards the 3’-end [16] 
+
+-i INT : Disallow an indel within INT bp towards the ends [5] 
+
+-l INT : Take the first INT subsequence as seed. If INT is larger than the query sequence, seeding will be disabled. For long reads, this option is typically ranged from 25 to 35 for ‘-k 2’. [inf] 
+
+-k INT : Maximum edit distance in the seed [2] 
+
+-t INT : Number of threads (multi-threading mode) [1] 
+
+-M INT : Mismatch penalty. BWA will not search for suboptimal hits with a score lower than (bestScore-misMsc). [3] 
+
+-O INT : Gap open penalty [11] 
+
+-E INT : Gap extension penalty [4] 
 
 The parameters that potentially can have the largest effects on the output (and the speed) are –n (maximum allowed mismatches), -l (size of the seed) and –k (maximum allowed mismatches in the seed). 
 
