@@ -2,7 +2,7 @@ Welcome to the Bioinformatic_Pipelines wiki! Here, you will find some of the exe
 
 ## Monday:
 
-[Exercises in UNIX and bash](https://github.com/The-Bioinformatics-Group/Learning_Unix/wiki/An-introduction-to-bioinformatic-tools-for-population-genomic-data-analysis,-November-2018)
+[Exercises in remote computing and command-line interfaces](https://github.com/The-Bioinformatics-Group/Learning_Unix/wiki/An-introduction-to-bioinformatic-tools-for-population-genomic-data-analysis,-November-2018)
 
 ## Tuesday:
 
