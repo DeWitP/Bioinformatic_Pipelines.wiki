@@ -50,20 +50,10 @@ Once samples are finished you can inspect and compare the results of the differe
 
 How long are the reads?  
 Did your own test of the number of sequences in the first file correspond to the fastqc report?   
-Based on this initial test, what kind of trimming would you suggest?    
+Based on this initial test, what kind of trimming would you suggest? Discuss a strategy with the teachers and the other students.   
 
 
-## OK, now we are ready to work with some "real" data, let’s start with a genomic dataset:  
-
-1. Make a new work directory for this data and call it something useful.  
-
-2. Copy the files `Genomic1_fwd_short.fastq.gz` and `Genomic1_rev_short.fastq.gz` to your new directory. 
-   These files are forward reads and reverse reads from the same sample. 
-
-3. Run fastqc on these two files.  
-
-
-## Let's also do it on the transcriptome data we will use tomorrow. 
+## Let's also do trimming and filtering on the transcriptome data we will use tomorrow. 
 Make a new folder to hold the transcriptome data:  
 The files are located in the subfolder "truncated_RNAseq_data" (should be 23 files in total).   
 These samples are multiple replicates from an RNA-seq experiment with two different treatments.  
@@ -87,16 +77,19 @@ And also load cutadapt at the same time:
 
     $ module load cutadapt/v1.10
 
+Have a look at the different options available for trim_galore:
 
-Find out how to run trimming on the dataset “Genomic1_fwd_short.fastq.gz” and “Genomic1_rev_short.fastq.gz”.
-Adjust settings based on your initial fastqc run.  
-This is one example how it might look (but check the help for trim_galore and change things if you like):
+    $ trim_galore -h
 
-    $ trim_galore -q 20 -a AGATCGGAAGAG -a2 AGATCGGAAGAG --paired --length 50 --retain_unpaired Genomic1_fwd_short.fastq.gz Genomic1_rev_short.fastq.gz
+This is one example how it might look (but check the help for trim_galore and change things if you like and also make sure to give the correct file names):
+
+    $ trim_galore -q 20 -a AGATCGGAAGAG -a2 AGATCGGAAGAG --paired --length 50 --retain_unpaired FILE1.fastq.gz FILE2.fastq.gz
 
 
 Use fastqc on the resulting files to see what happened by comparing to the original files.  
 (Trim galore might already have run this for you depending on the settings you used). 
+
+Some of the Kordia sp. datasets has a very high read coverage. Try to make a subset of high quality reads (long length and high phread score quality) that corresponds to roughly 20-50 times coverage. Use the information about the read length, number of reads and genome size to figure out how many reads you need. 
 
 ## QC and trimming of transcriptome data:  
 Use your newly acquired skills to trim the transcriptome datasets for tomorrow (these are single end data):  
@@ -105,13 +98,15 @@ Once you are done, keep them for tomorrow!
 
 ## Let's try to assemble the genomic data sets.
 You will use a de bruijn based assembler called SOAPdenovo.
-You should have a few template files needed for the assembly in the subfolder `assembly_templates`.
+You should have a few template files needed for the assembly in `/proj/data19/pierre/pipelines2018/QC_trimming_and_assembly/assembly_templates/assembly_templates`.
 
 Make a new folder to hold the files for your assembly.  
 Copy the template files here.
-Use the command `ln` to make links to your trimmed datasets and the data called `Genomic2_*_short.fastq.gz` that has already been trimmed.
+Use the command `ln` to make links to your trimmed datasets.
 
     $ ln -s /path/to/trimmed/file
+
+HINT: `man ln`
 
 
 Let's inspect the file "assembly_template.config" first:
@@ -179,7 +174,7 @@ Let's inspect the file "assembly_template.config" first:
     q= 
 
 
-Make a copy of that file and make necessary changes in the copy you just made.
+Make a copy of that file and make necessary changes in the copy you just made. As you can see the value for the maximal read length in each dataset and the average insert size had to be added. Also the correct names of the input files has be included.
 
 Make a sge script that look like this and call it "runSOAP.sge"
 
@@ -188,6 +183,8 @@ Make a sge script that look like this and call it "runSOAP.sge"
     #$ -pe mpich 10
     #$ -S /bin/bash
 
+    module load SOAPdenovo2/r240
+
     #Actual soap command follows here:
     SOAPdenovo-127mer all -s assembly_1.config -K 67 -R -p $NSLOTS -o assembly_1 1>ass.log 2>ass.err
 
@@ -195,7 +192,7 @@ Make a sge script that look like this and call it "runSOAP.sge"
 Make a copy and the changes needed for your own data. 
 Check http://soap.genomics.org.cn/soapdenovo.html for details.  
 
-Once you are happy with the config file and the sge-script, use the command "qsub" to submit your assembly job to the queue.  
+Once you are happy with the config file and the sge-script, use the command "qsub" to submit your assembly job to the queue. Make sure you are not logged in to one one of the compute nodes when you submit the SGE script to the queue.
 
     $ qsub mySGEscript.sge
 
@@ -205,6 +202,12 @@ This may take a while...
 ## Finally, let's evaluate the results.
 Soap will write quite some useful information on the assembly stats in the different log files.
   
-Try the script: /usr/local/packages/PBSuite_15.8.24/bin/summarizeAssembly.py  
-Run BUSCOs on your own assembly using the sge script "runBUSCOS_template.sge".   
-Or, if assemblies take long time we can try on the already assembled data in the subfolder "pre_assembled_data".   
+Try the script: /usr/local/packages/PBSuite_15.8.24/bin/summarizeAssembly.py
+
+You can also get information about the length distribution of the resulting contigs with the following command:
+```bash
+$ fp.py --length <ASSEMBLY_FILE>.fasta | sort -nr > LENGTH.txt
+```
+Run BUSCOs on the assembly using the sge script "runBUSCOS_template.sge".   
+
+Is the result good enough for e.g. being published as a new reference genome? If not, how could the assembly be improved? Discuss with the teachers and the other students.
