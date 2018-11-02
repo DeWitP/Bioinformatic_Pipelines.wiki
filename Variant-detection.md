@@ -83,7 +83,7 @@ The first section of the file is a header, containing among others the history o
 
 For each line, the first nine columns contain information about the variant site (location and quality metrics) as well as a filter flag column. Columns 10 and above contain genotype information for each individual in the dataset. More information about the .vcf file format can be found at: http://www.1000genomes.org/wiki/Analysis/vcf4.0
 
-##If the `SNP_detection.sh`script takes very long, I have premade some files in the subfolder called `premade_vcf_files`
+## If the `SNP_detection.sh`script takes very long, I have premade some files in the subfolder called `premade_vcf_files`
 
 c. View the bottom 10 lines of the annotated Q3 .vcf file with:
     
@@ -112,3 +112,28 @@ So, if you get this error message:
     ERROR MESSAGE: NaN LOD value assigned. Clustering with this few variants and these annotations is unsafe. Please consider raising the number of variants used to train the negative model (via --percentBadVariants 0.05, for example) or lowering the maximum number of Gaussians to use in the model (via --maxGaussians 4, for example).
 
 Try changing the settings for -percentBad, -minNumBad and --maxGaussians in the first two commands of VQSR.sh using nano, then re-saving and re-running the script.
+
+
+## Genotype extraction 
+
+1) Extract genotypes of all individuals at all variable sites from the .vcf file into a format useable by Microsoft Excel, using a genotype quality threshold, using the script `getgenosfromvcf.py`
+
+a. Execute the python script by typing:
+    
+    $ python ../scripts/getgenosfromvcf.py VQSR_PASS_SNPS.vcf Genotypes.txt rows 20
+
+The final argument specifies a genotype Phred quality score cutoff of 20 (99% probability of being true). This parameter can be changed according to your needs. The “rows” argument specifies that SNPs will be output in rows, with two columns per individual, one for each allele (specifying “cols” would return the same output, but with SNPs as columns, two columns per SNP).
+
+b. Once the script has finished, we can create a new file containing only the variant sites for which we have genotype information for all individuals (all lines that do not contain any “.”). We can easily do this with the bash command grep:
+    
+    $ grep -v "\." Genotypes.txt > genotypes_shared_by_all.txt
+
+It is often a good idea to focus on the best quality SNPs when working with next-gen sequence data. However, many analyses do not require data for all individuals at every SNP.
+
+To get an idea of the amount of SNP data produced from this small dataset, note how many SNPs are present in the `Genotypes.txt` file (number of rows -1), as well as how many SNPs are present in the `genotypes_shared_by_all.txt` file, using the wc command.
+
+c. `genotypes_shared_by_all.txt` can also be copied to your local drive and opened in Microsoft Excel to visualize the genotype data. Although it is not typically practical to work with next-gen sequencing data using Excel, it can be a useful format to get comfortable with the data as well as to calculate and plot allele and genotype frequencies.
+
+d. Use Excel to calculate the alternative allele frequencies for the SNPs in the `genotypes_shared_by_all.txt` file, and plot a frequency histogram. In a real dataset, we would expect there to be a logarithmic decrease in loci with increasing allele frequency. But of course, in our small test dataset this relation ship might be obscured by random factors, and also since SNPs with low minor allele frequencies are more difficult to detect.
+
+
