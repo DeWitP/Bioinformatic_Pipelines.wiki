@@ -11,13 +11,13 @@ Use "qlogin" to log in to one of the compute nodes as you learned yesterday.
 Before we start the actual quality check:  
 Make a folder under `/proj/data19/pipelines2018` (give it the same name as your username) where you keep your own files.  
 
-In this assembly exercise we will use Illumina data from a bacteria (Kordia sp.) that has a genome size of 5,484,998 bp. For this species we have three paired end library datasets (average insert size 150, 300 and 650bp) and two mate pair datasets (average insert size 3000 and 6000 bp).
+In this assembly exercise we will use Illumina data from a bacteria (Kordia sp. strain SMS9) that has a genome size of 5,484,998 bp. For this species we have two paired end library datasets (average insert size 300 and 650bp) and two mate pair datasets (average insert size 3000 and 6000 bp).
 
-Create a subdirectory called `assembly`, and copy one of the paired end, and one of the mate pair, datasets (two files for each dataset) from `/proj/data19/pierre/pipelines2018/QC_trimming_and_assembly/Kordia` to this directory. 
+Create a subdirectory called `assembly`, and copy one of the paired end, and one of the mate pair, datasets (two files for each dataset) from `/proj/data19/pierre/pipelines2018/Kordia_sp_SMS9` to this directory. 
 
-Check the sizes of the compressed files, and also count the number of sequences in the files.  
+Check the sizes of the files, and also count the number of sequences in each of them.  
 
-HINT: Commands you can use to solve the tasks described above: `mkdir, cp, ls, mv, zcat, more/less, wc.` If you need a calculator to figure out how many sequences there are in the file you can use the command `bc`. 
+HINT: Commands you can use to solve the tasks described above: `mkdir, cp, ls, wc.` If you need a calculator to figure out how many sequences there are in the file you can use the command `bc`. 
 HINT: Remember that you can use the "man" command.  
 
 
@@ -40,7 +40,7 @@ Want a GUI? It is also possible, but we want to avoid that from now on…
 
 First test, simply run fastqc on the Kordia sp. files you coped above:  
 
-    $ fastqc *fastq.gz  
+    $ fastqc *fastq 
 
 Check what happened. Copy the resulting *.zip files to your local computer. Unzip them and inspect the results. 
 
@@ -98,7 +98,7 @@ Once you are done, keep them for tomorrow!
 
 ## Let's try to assemble the genomic data sets.
 You will use a de bruijn based assembler called SOAPdenovo.
-You should have a few template files needed for the assembly in `/proj/data19/pierre/pipelines2018/QC_trimming_and_assembly/assembly_templates/assembly_templates`.
+There are a few template files needed for the assembly in `/proj/data19/pierre/pipelines2018/Kordia_sp_SMS9`. They are called `runSOAP_template.sge` and `assembly_template.config`.
 
 Make a new folder to hold the files for your assembly.  
 Copy the template files here.
@@ -113,8 +113,6 @@ Let's inspect the file "assembly_template.config" first:
 
     # Assembly config file template for SOAPdenovo to be used in pipelines 2018 course
     # Optimal k is 68 according to an earlier preqc analysis.
-    # Change according to test data
-    # Pierre De Wit, 1 Nov 2018
 
     #maximal read length
     max_rd_len=
@@ -123,13 +121,13 @@ Let's inspect the file "assembly_template.config" first:
     [LIB]
     #average insert size
     avg_ins=
-    #Paired end library, orientation is correct as it is
+    #Paired end library, orientation is correct as it is (0); MP library, orientation reversed (1)
     reverse_seq=0
 
     #Use this library for all steps
     asm_flags=3
 
-    #in which order the reads are used while scaffolding, starting with shortest inserts first
+    #In which order the reads are used while scaffolding, starting with shortest inserts first
     rank=1
 
     #Using cutoff of 3
@@ -142,21 +140,17 @@ Let's inspect the file "assembly_template.config" first:
     q1=
     q2=
 
-    #Single reads
-    q=
-    q=
-
     #Genomic data 2
     [LIB]
     #average insert size
     avg_ins=
-    #Paired end library, orientation is correct as it is
+    #Paired end library, orientation is correct as it is (0); MP library, orientation reversed (1)
     reverse_seq=0
 
     #Use this library for all steps
     asm_flags=3
 
-    #in which order the reads are used while scaffolding, starting with shortest inserts first
+    #In which order the reads are used while scaffolding, starting with shortest inserts first
     rank=2
 
     #Using cutoff of 3
@@ -169,32 +163,38 @@ Let's inspect the file "assembly_template.config" first:
     q1=
     q2=
 
-    #Single reads
-    q=
-    q= 
 
-
-Make a copy of that file and make necessary changes in the copy you just made. As you can see the value for the maximal read length in each dataset and the average insert size had to be added. Also the correct names of the input files has be included.
+Make necessary changes in the copy you just made. As you can see the value for the maximal read length in each dataset and the average insert size has to be added. Also the correct names of the input files has to be included.
 
 Make a sge script that look like this and call it "runSOAP.sge"
 
-    #$ -cwd
-    #$ -q Annotation-1
-    #$ -pe mpich 10
-    #$ -S /bin/bash
+```bash
+#$ -cwd
+#$ -q Annotation-1
+#$ -pe mpich 40
+#$ -S /bin/bash
 
-    module load SOAPdenovo2/r240
+module load SOAPdenovo2/r240
 
-    #Actual soap command follows here:
-    SOAPdenovo-127mer all -s assembly_1.config -K 67 -R -p $NSLOTS -o assembly_1 1>ass.log 2>ass.err
+K=69
+CONFIG=assembly_template.config
 
+#Actual soap commands follows here:
+SOAPdenovo-127mer sparse_pregraph -s $CONFIG -K $K -z 5484998 -d 3 -R -o assembly_1 -p $NSLOTS 1>pregraph.log 2>pregraph.err
+
+SOAPdenovo-127mer contig -s $CONFIG -g assembly_1 -K $K -R -p $NSLOTS 1>contig.log 2>contig.err
+
+SOAPdenovo-127mer map -s $CONFIG -g assembly_1 -K $K -p $NSLOTS 1>map.log 2>map.err
+
+SOAPdenovo-127mer scaff -g assembly_1 -K $K -p $NSLOTS -F 1>scaff.log 2>scaff.err
+``` 
 
 Make a copy and the changes needed for your own data. 
 Check http://soap.genomics.org.cn/soapdenovo.html for details.  
 
 Once you are happy with the config file and the sge-script, use the command "qsub" to submit your assembly job to the queue. Make sure you are not logged in to one one of the compute nodes when you submit the SGE script to the queue.
 
-    $ qsub mySGEscript.sge
+    $ qsub runSOAP.sge
 
 
 This may take a while...
