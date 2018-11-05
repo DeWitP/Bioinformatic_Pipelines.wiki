@@ -111,58 +111,60 @@ HINT: `man ln`
 
 Let's inspect the file "assembly_template.config" first:
 
-    # Assembly config file template for SOAPdenovo to be used in pipelines 2018 course
-    # Optimal k is 68 according to an earlier preqc analysis.
+```bash
+# Assembly config file template for SOAPdenovo to be used in pipelines 2018 course
+# Optimal k is 69 according to an earlier preqc analysis.
 
-    #maximal read length
-    max_rd_len=
+#maximal read length
+max_rd_len=
 
-    #Genomic data 1
-    [LIB]
-    #average insert size
-    avg_ins=
-    #Paired end library, orientation is correct as it is (0); MP library, orientation reversed (1)
-    reverse_seq=0
+#Genomic data 1
+[LIB]
+#average insert size
+avg_ins=
+#Paired end library, orientation is correct as it is
+reverse_seq=0
 
-    #Use this library for all steps
-    asm_flags=3
+#Use this library for all steps
+asm_flags=3
 
-    #In which order the reads are used while scaffolding, starting with shortest inserts first
-    rank=1
+#In which order the reads are used while scaffolding, starting with shortest inserts first
+rank=1
 
-    #Using cutoff of 3
-    pair_num_cutoff=3
+#Using cutoff of 3
+pair_num_cutoff=3
 
-    #Standard mapping length
-    map_len=32
+#Standard mapping length
+map_len=32
 
-    #Pair of fastq files
-    q1=
-    q2=
+#Pair of fastq files
+q1=
+q2=
 
-    #Genomic data 2
-    [LIB]
-    #average insert size
-    avg_ins=
-    #Paired end library, orientation is correct as it is (0); MP library, orientation reversed (1)
-    reverse_seq=0
+#Genomic data 2
+[LIB]
+#average insert size
+avg_ins=
 
-    #Use this library for all steps
-    asm_flags=3
+#Paired end library, orientation is correct as it is (0); MP library, orientation reversed (1)
+reverse_seq=1
 
-    #In which order the reads are used while scaffolding, starting with shortest inserts first
-    rank=2
+#Use this library for all steps
+asm_flags=3
 
-    #Using cutoff of 3
-    pair_num_cutoff=3
+#in which order the reads are used while scaffolding, starting with shortest inserts first
+rank=2
 
-    #Standard mapping length
-    map_len=32
+#Using cutoff of 3
+pair_num_cutoff=3
 
-    #Pair of fastq files
-    q1=
-    q2=
+#Standard mapping length
+map_len=32
 
+#Pair of fastq files
+q1=
+q2=
+```
 
 Make necessary changes in the copy you just made. As you can see the value for the maximal read length in each dataset and the average insert size has to be added. Also the correct names of the input files has to be included.
 
@@ -177,19 +179,19 @@ Make a sge script that look like this and call it "runSOAP.sge"
 module load SOAPdenovo2/r240
 
 K=69
-CONFIG=assembly_template.config
+CONFIG=SOAP_template.config
 
 #Actual soap commands follows here:
 SOAPdenovo-127mer sparse_pregraph -s $CONFIG -K $K -z 5484998 -d 3 -R -o assembly_1 -p $NSLOTS 1>pregraph.log 2>pregraph.err
 
-SOAPdenovo-127mer contig -s $CONFIG -g assembly_1 -K $K -R -p $NSLOTS 1>contig.log 2>contig.err
+SOAPdenovo-127mer contig -s $CONFIG -g assembly_1 -R -p $NSLOTS 1>contig.log 2>contig.err
 
-SOAPdenovo-127mer map -s $CONFIG -g assembly_1 -K $K -p $NSLOTS 1>map.log 2>map.err
+SOAPdenovo-127mer map -s $CONFIG -g assembly_1 -k $K -p $NSLOTS 1>map.log 2>map.err
 
-SOAPdenovo-127mer scaff -g assembly_1 -K $K -p $NSLOTS -F 1>scaff.log 2>scaff.err
+SOAPdenovo-127mer scaff -g assembly_1 -p $NSLOTS  1>scaff.log 2>scaff.err
 ``` 
 
-Make a copy and the changes needed for your own data. 
+Make a copy and the changes needed for your own data (e.g. the name of the configuration file). 
 Check http://soap.genomics.org.cn/soapdenovo.html for details.  
 
 Once you are happy with the config file and the sge-script, use the command "qsub" to submit your assembly job to the queue. Make sure you are not logged in to one one of the compute nodes when you submit the SGE script to the queue.
