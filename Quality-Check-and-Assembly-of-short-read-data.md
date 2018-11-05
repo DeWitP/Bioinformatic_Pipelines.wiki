@@ -55,7 +55,7 @@ Based on this initial test, what kind of trimming would you suggest? Discuss a s
 
 ## Let's also do trimming and filtering on the transcriptome data we will use tomorrow. 
 Make a new folder to hold the transcriptome data:  
-The files are located in the subfolder "truncated_RNAseq_data" (should be 23 files in total).   
+The files are located in the folder `/proj/data19/pierre/pipelines2018/truncated_RNAseq_data/` (should be 23 files in total).   
 These samples are multiple replicates from an RNA-seq experiment with two different treatments.  
 Run fastqc on all of these files.  
 
