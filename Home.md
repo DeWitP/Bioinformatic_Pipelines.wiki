@@ -8,8 +8,6 @@ Welcome to the Bioinformatic_Pipelines wiki! Here, you will find some of the exe
 
 [Quality Control and Assembly](https://github.com/DeWitP/Bioinformatic_Pipelines/wiki/Quality-Check-and-Assembly-of-short-read-data)
 
-[Read mapping for assembly evaluation](https://github.com/DeWitP/Bioinformatic_Pipelines/wiki/Map-short-reads-to-assess-genome-quality)
-
 ## Wednesday:
 
 [Mapping, counts and visualization](https://github.com/DeWitP/Bioinformatic_Pipelines/wiki/Mapping,-counts-and-visualization)
