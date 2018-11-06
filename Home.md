@@ -11,7 +11,3 @@ Welcome to the Bioinformatic_Pipelines wiki! Here, you will find some of the exe
 ## Wednesday:
 
 [Mapping, counts and visualization](https://github.com/DeWitP/Bioinformatic_Pipelines/wiki/Mapping,-counts-and-visualization)
-
-[Variant detection](https://github.com/DeWitP/Bioinformatic_Pipelines/wiki/Variant-detection)
-
-[Introduction to differential gene expression](https://github.com/DeWitP/Bioinformatic_Pipelines/wiki/Introduction-to-differential-gene-expression) 
