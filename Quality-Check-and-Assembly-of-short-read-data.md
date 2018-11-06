@@ -112,7 +112,7 @@ Use the command `ln` to make links to your trimmed datasets.
 HINT: `man ln`
 
 
-Let's inspect the file "assembly_template.config" first:
+Let's inspect the file "SOAP_template.config" first:
 
 ```bash
 # Assembly config file template for SOAPdenovo to be used in pipelines 2018 course
