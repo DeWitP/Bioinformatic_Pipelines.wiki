@@ -28,6 +28,10 @@ Picard tools: http://picard.sourceforge.net/ : Java-based programs for manipulat
 
 ## Exercise
 
+Before doing anything else, you will need to copy the data used in this exercise from `/proj/data19/pierre/pipelines2018/mapping/`. Make a new subdirectory in the directory you worked in yesterday, and copy both subfolders `data` and `scripts` there using the rsync command. During this exercise, you will be located in the `data` folder and call scripts which are located in the `scripts` folder. The assembly we will map our data to has been premade, and is located in a subfolder under `data`.
+
+Make sure that before you start your analyses, you are logged in to one of the compute nodes using qlogin.
+
 ## 1.  Open the BWAaln.sh script in nano, by typing:
     
     $ nano ../scripts/BWAaln.sh
@@ -65,7 +69,7 @@ The parameters that potentially can have the largest effects on the output (and 
 
 ## 2. Execute the script by typing:
     
-    $ sh ../scripts/BWAaln.sh
+    $ ../scripts/BWAaln.sh
 
 Then note how long it takes for the process to finish. These files are small, but for large files aligning can be a lengthy process!!
 
@@ -85,20 +89,20 @@ Identical, duplicate reads can be a result of biology and represent highly expre
 Open the `convert_to_bam_and_dedup.sh` script in nano and make sure that in- and output files are correctly specified. The `convert_to_bam_and_dedup.sh` script has 2 elements: 1) It converts the .sam file to a binary bam file and sorts the reads within it. 2) It marks and removes duplicate reads using the MarkDuplicates program from the Picard package.
 Run the script with
     
-    $ sh ../scripts/convert_to_bam_and_dedup.sh
+    $ ../scripts/convert_to_bam_and_dedup.sh
 
 ## 5. Count reads.
 
-An interesting statistic of a mapping protocol is the number of reads that map to each contig. This data can also be used as a baseline for gene expression studies when dealing with RNA sequencing. For counting, we’ll use a python script called countpression.py, which uses deduplicated SAM files as input, so the first step is a file conversion.
+An interesting statistic of a mapping protocol is the number of reads that map to each contig. This data can also be used as a baseline for gene expression studies when dealing with RNA sequencing. For counting, we’ll use a python script called countpression.py, which uses de-duplicated SAM files as input, so the first step is a file conversion.
 
 a. convert to SAM.
 We can use the convert_bam_to_sam.sh script to process all files at once. The script uses SAMtools to convert the file. First check that the input file names are correct in the script, then run it by typing:
     
-    $ sh ../scripts/convert_bam_to_sam.sh
+    $ ../scripts/convert_bam_to_sam.sh
 
 b. Extract count data from the deduplicated .sam file from each individual using the countxpression.py script. Execute the script from the Terminal shell.
     
-    $ python ../scripts/countxpression.py 20 20 summarystats.txt *dedup.sam
+    $ ../scripts/countxpression.py 20 20 summarystats.txt *dedup.sam
 
 The first argument is the mapping quality threshold, the second argument is a length threshold, `summarystats.txt` is an output file combining count statistics from all files. The last argument tells the program to count reads from all .sam files in the folder.
 
