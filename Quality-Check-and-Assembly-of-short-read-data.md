@@ -202,7 +202,7 @@ Once you are happy with the config file and the sge-script, use the command "qsu
 This may take a while...
 
 ## Finally, let's evaluate the results.
-Soap will write quite some useful information on the assembly stats in the different log files.
+Soap will write quite some useful information on the assembly stats in the different log files. Look at these results to see if the assembly parameters can be modified in order to improve the result. For example, did you specify the correct insert sizes for your libraries. If not, update your configuration file and restart the analysis. Do this until you are happy with the result. Further information about the assembly result can be found using the follosing commands:
   
 Try the script: /usr/local/packages/PBSuite_15.8.24/bin/summarizeAssembly.py
 
