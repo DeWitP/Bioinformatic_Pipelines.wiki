@@ -30,6 +30,8 @@ Picard tools: http://picard.sourceforge.net/ : Java-based programs for manipulat
 
 Before doing anything else, you will need to copy the data used in this exercise from `/proj/data19/pierre/pipelines2018/mapping/`. Make a new subdirectory in the directory you worked in yesterday, and copy both subfolders `data` and `scripts` there using the rsync command. During this exercise, you will be located in the `data` folder and call scripts which are located in the `scripts` folder. The assembly we will map our data to has been premade, and is located in a subfolder under `data`.
 
+Once you have copied the data, you will need to trim and clip them, just the same way that you trimmed the genomic data. Refer to yesterday's exercise if you did not have time to trim the files yesterday.
+
 Make sure that before you start your analyses, you are logged in to one of the compute nodes using qlogin.
 
 ## 1.  Open the BWAaln.sh script in nano, by typing:
