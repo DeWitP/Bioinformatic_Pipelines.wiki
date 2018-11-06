@@ -1,6 +1,6 @@
 # Mapping, read counts and visualization  
 
-## Mapping
+## Introduction
 
 Mapping refers to the process of aligning short reads to a reference sequence, whether the reference is a complete genome, transcriptome, or a de novo genome/transcriptome assembly. There are numerous programs that have been developed to map reads to a reference sequence that vary in their algorithms and therefore speed (see Flicek and Birney 2009 and references therein). The program that we will utilize is called BWA (Li and Durbin 2009).  It uses a Burrow’s Wheeler Transform method that results in much faster processing than the first wave of programs that used a hash-based algorithm such as MAQ (Li et al. 2008). The goal of mapping is to create an alignment file also known as a Sequence/Alignment Map (SAM) file for each of your samples. This SAM file will contain one line for each of the reads in your sample denoting the reference sequence (genes, contigs, or gene regions) to which it maps, the position in the reference sequence, and a Phred-scaled quality score of the mapping, among other details (Li et al. 2009). We will then use the SAM files to visualize the alignment in a browser called IGV, and also count the number of reads that map to each reference contig, data that could form the basis of a differential gene expression analysis. BAM files can also be used to identify polymorphisms across a dataset.
 
