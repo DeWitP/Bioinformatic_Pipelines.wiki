@@ -9,7 +9,7 @@
 ## Checking of data quality  
 Use "qlogin" to log in to one of the compute nodes as you learned yesterday.   
 Before we start the actual quality check:  
-Make a folder under `/proj/data19/pipelines2018` (give it the same name as your username) where you keep your own files.  
+Make a folder under `/proj/dataXX/pipelines2018` (give it the same name as your username) where you keep your own files.  
 
 In this assembly exercise we will use Illumina data from a bacteria (Kordia sp. strain SMS9) that has a genome size of 5,484,998 bp. For this species we have two paired end library datasets (average insert size 300 and 650bp) and two mate pair datasets (average insert size 3000 and 6000 bp).
 
