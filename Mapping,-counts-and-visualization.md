@@ -39,8 +39,8 @@ Make sure that before you start your analyses, you are logged in to one of the c
     $ nano ../scripts/BWAaln.sh
 
 The default parameters are currently set as:
--n .01 -k 5 -l 30 -t 2
-You can change them to something else if you like.
+-n .01 -k 5 -l 30 -t 1
+You can change them to something else if you like. Note though that if you increase -t, you will need to request more cores from the server. 
 
 It is in many cases very useful to test the effects of the different parameters on the alignment. 
 Parameters that you can specify in bwa are:
