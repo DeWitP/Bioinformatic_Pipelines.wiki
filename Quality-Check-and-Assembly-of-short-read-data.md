@@ -53,7 +53,10 @@ Did your own test of the number of sequences in the first file correspond to the
 Based on this initial test, what kind of trimming would you suggest? Discuss a strategy with the teachers and the other students.   
 
 
-## Let's also do trimming and filtering on the transcriptome data we will use tomorrow. 
+## Let's also do trimming and filtering on the transcriptome data we will use tomorrow.
+
+(Or, start the genome assembly process below first, THEN do this section while the assembly is running)
+ 
 Make a new folder to hold the transcriptome data:  
 The files are located in the folder `/proj/data19/pierre/pipelines2018/RNAseq_data/` (*.fastq.gz files located in the subfolder called `data`, should be 23 files in total).   
 These samples are multiple replicates from an RNA-seq experiment with two different treatments.  
