@@ -32,4 +32,4 @@ The characters `-Y` in the example above is an option to `ssh` that alters its b
 ```
 
 If everything worked as planned then you should see a text editor window appear on your screen.
-* _Note_: If you are using MobaXterm on Windows, you may need to select 'X server > Start X server' from the toolbar.
+* _Note_: If you are using MobaXterm on Windows, you may need to select 'X server > Start X server' from the toolbar. If you are connecting to the server from a mac, you might need to install an X-window application before this will work, you can find that [here](https://www.xquartz.org/). 
