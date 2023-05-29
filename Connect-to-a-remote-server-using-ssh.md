@@ -7,7 +7,7 @@ ssh -Y USER@ADDRESS
 To start with, open a terminal window (e.g "Terminal" on MAC OSX and GNU/Linux, or [MobaXterm](http://mobaxterm.mobatek.net/) on Windows) and type the command above, but exchange `USER` and `ADDRESS` with the information provided by the teacher. It could look something like this:
 
 ```bash
-topel@Slartibartfasts:~$ ssh -Y mats@albiorix.bioenv.gu.se
+$ ssh -Y pierre@rackham.uppmax.uu.se
 ```
 
 After typing in your password you'll be prompted with a message similar to this:
