@@ -28,7 +28,7 @@ Now is a good time to change your password. On some servers you'll be promoted t
 The characters `-Y` in the example above is an option to `ssh` that alters its behaviour. In this example it allows the remote server to send graphical output to your local computer. This means that you will be able to run programs with graphical user interfaces (GUI's) on the server and see the output on your screen. You can test this by typing the following command:
 
 ```bash
-[mats@rudy ~]$ gedit 
+[pierre@rackham3 ~]$ gedit 
 ```
 
 If everything worked as planned then you should see a text editor window appear on your screen.
