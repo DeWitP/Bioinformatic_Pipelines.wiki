@@ -19,7 +19,7 @@ Every line that starts with the character "#" will be interpreted as a comment b
 ID=`head -1 $1 | cut -c 1-5`
 ``` 
 
-Remember from the comment `# Usage: fastq_stats.sh <fastq file>` that you use the script by typing its name followed by the path to a fastq file. Your shell will remember this syntax and stor the information in two variables named "0" and "1". Consequently, the values of these variables will be "$0" and "$1" as we discussed in the exercise on [your environment](https://github.com/The-Bioinformatics-Group/Learning_Unix/wiki/Your-environment). To do some computation on our input file we can hence refer to it as "$1". Sweet!
+Remember from the comment `# Usage: fastq_stats.sh <fastq file>` that you use the script by typing its name followed by the path to a fastq file. Your shell will remember this syntax and stor the information in two variables named "0" and "1". Consequently, the values of these variables will be "$0" and "$1" as we discussed in the exercise on [your environment](https://github.com/DeWitP/Bioinformatic_Pipelines/wiki/Your-environment). To do some computation on our input file we can hence refer to it as "$1". Sweet!
 
 We are using another funky technique here, namely the pipe ("|") character. On the last row we use the command `head -1` to extract the first line of the fastq file (we [know](https://en.wikipedia.org/wiki/FASTQ_format) that this line will contain a sequence header), but instead of printing this line to screen, which is the default behaviour of `head`, we "pipe" it to the next program `cut -c 1-5`, that here extracts the first five characters from every line it receives (only one in this case). The whole thing is enclosed in \` characters, which means we can store the output of this computation to the variable "ID".
 
@@ -46,18 +46,18 @@ echo "Number of sequences: " $COUNT
 echo "Sequence length: " $LENGTH
 ``` 
 
-You can use `FR32_ATCACG_before.fastq` or `FR82_GGCTAC_after.fastq` from [More bash exercises with fastq files](https://github.com/The-Bioinformatics-Group/Learning_Unix/wiki/More-bash-exercises-with-fastq-files) as an input file.
+You can use `FR32_ATCACG_before.fastq` or `FR82_GGCTAC_after.fastq` from [More bash exercises with fastq files](https://github.com/DeWitP/Bioinformatic_Pipelines/wiki/More-bash-exercises-with-fastq-files) as an input file.
 
 ```bash
-[mtop@albiorix ~]$ ./fastq_stats.sh FR32_ATCACG_before.fastq 
+[pierre@rackham3 ~]$ ./fastq_stats.sh FR32_ATCACG_before.fastq 
 Filename:  FR32_ATCACG_before.fastq
 Number of sequences:  200000
 Sequence length:  52
-[mtop@albiorix ~]$ ./fastq_stats.sh FR82_GGCTAC_after.fastq
+[pierre@rackham3 ~]$ ./fastq_stats.sh FR82_GGCTAC_after.fastq
 Filename:  FR82_GGCTAC_after.fastq
 Number of sequences:  200000
 Sequence length:  52
-[mtop@albiorix ~]$ 
+[pierre@rackham3 ~]$ 
 ```
 
 Try to add some more functionality to the script by adding more commands and using more environmental variables.
