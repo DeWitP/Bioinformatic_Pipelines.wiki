@@ -2,14 +2,14 @@ Using `grep` in combination with other commands can be a very powerful tool. Bel
 The files we will use can be downloaded using the following commands:
 
 ```bash
-[pierre@albiorix ~]$ wget --no-check-certificate https://github.com/DeWitP/Bioinformatic_Pipelines/raw/master/RNA-Seq_materials/data/FR32_ATCACG_before.fastq.gz
-[pierre@albiorix ~]$ wget --no-check-certificate https://github.com/DeWitP/Bioinformatic_Pipelines/raw/master/RNA-Seq_materials/data/FR82_GGCTAC_after.fastq.gz
+[pierre@rackham3 ~]$ wget --no-check-certificate https://github.com/DeWitP/Bioinformatic_Pipelines/raw/master/RNA-Seq_materials/data/FR32_ATCACG_before.fastq.gz
+[pierre@rackham3 ~]$ wget --no-check-certificate https://github.com/DeWitP/Bioinformatic_Pipelines/raw/master/RNA-Seq_materials/data/FR82_GGCTAC_after.fastq.gz
 ```
 
 Then you can uncompress the files with the command:
 
 ```bash
-[pierre@albiorix ~]$ gunzip *.gz
+[pierre@rackham3 ~]$ gunzip *.gz
 ```
 
 ### Exercise 1. 
