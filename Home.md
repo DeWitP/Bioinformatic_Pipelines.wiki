@@ -6,8 +6,8 @@ Welcome to the Bioinformatic_Pipelines wiki! Here, you will find some of the exe
 
 ## Tuesday:
 
-[Quality Control and Assembly](https://github.com/DeWitP/Bioinformatic_Pipelines/wiki/Quality-Check-and-Assembly-of-short-read-data)
+[Quality Control of fastq data](https://github.com/DeWitP/Bioinformatic_Pipelines/wiki/Quality-Check-and-Assembly-of-short-read-data)
 
 ## Wednesday:
 
-[Mapping, counts and visualization](https://github.com/DeWitP/Bioinformatic_Pipelines/wiki/Mapping,-counts-and-visualization)
+[Visualizing and evaluating alignment and variant calling output](https://github.com/DeWitP/Bioinformatic_Pipelines/wiki/Mapping,-counts-and-visualization)
