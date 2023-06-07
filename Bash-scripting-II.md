@@ -3,7 +3,7 @@ In the previous exercise on [bash scripting](https://github.com/DeWitP/Bioinform
 The first thing we have to add to our script is some code that will let your shell know how to interpret the content of the script. This so-called "shebang" has to go on the first row of the file, and you can add it using your favourite text editor. In this example I'll use `nano`.
 
 ```bash
-[[pierre@rackham3 ~]$ nano hello_world.sh
+[pierre@rackham3 ~]$ nano hello_world.sh
 ``` 
 
 ...which will produce an output similar to this:
@@ -48,7 +48,7 @@ Hello World
 [pierre@rackham3 ~]$
 ```
 
-Recall from the exercise about [finding files](https://github.com/The-Bioinformatics-Group/Learning_Unix/wiki/Finding-files) that the shell will look in the directories stored in the `PATH` variable each time you type a command. In this example, we say "in the present working directory (abbreviated to a dot), find the executable file `hello_world.sh` and follow the instructions in it".
+Recall from the exercise about [finding files](https://github.com/DeWitP/Bioinformatic_Pipelines/wiki/Finding-files) that the shell will look in the directories stored in the `PATH` variable each time you type a command. In this example, we say "in the present working directory (abbreviated to a dot), find the executable file `hello_world.sh` and follow the instructions in it".
 
 Let's open the file again and make the script more dynamic. Change the script to look like this:
 
