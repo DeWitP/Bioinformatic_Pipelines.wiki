@@ -1,19 +1,18 @@
-# Quality check and assembly of short read data  
+# Quality check  of short read data  
 
 ## What we will do:  
 1. Quality check of sequencing data.  
 2. Quality trimming and removing unwanted data.   
-3. Assembly of test data sets.  
-4. Evaluation of the results.  
+3. Evaluation of the results.  
 
 ## Checking of data quality  
 Use "salloc" to log in to one of the compute nodes as you learned yesterday.   
 Before we start the actual quality check:  
 If you haven't done so already, make a folder under `/proj/pipelines_2023_data/nobackup` (give it the same name as your username) where you keep your own files.  
 
-In this assembly exercise we will use Illumina data from a bacteria (Kordia sp. strain SMS9) that has a genome size of 5,484,998 bp. For this species we have two paired end library datasets (average insert size 300 and 650bp) and two mate pair datasets (average insert size 3000 and 6000 bp).
+In this assembly exercise we will use Illumina RNA-Seq data from a marine crustacean, just to showcase the steps used in quality control.
 
-Create a subdirectory called `assembly`, and copy one of the paired end, and one of the mate pair, datasets (two files for each dataset) from `/proj/data19/pierre/pipelines2018/Kordia_sp_SMS9` to this directory. 
+Create a directory called "QC_exercise" or something similar, and move into this folder. Then copy the data files to your directory, they are located in: `/proj/pipelines_2023_data/nobackup/RNAseq_data`, and unzip them using `gunzip` like we did yesterday.
 
 Check the sizes of the files, and also count the number of sequences in each of them.  
 
@@ -23,7 +22,12 @@ HINT: Remember that you can use the "man" command.
 
 ## Running FastQC on some test sets  
 FastQC: https://www.bioinformatics.babraham.ac.uk/projects/fastqc/  
-  
+
+Loading the right modules for running FastQC:
+
+    $ module load bioinfo-tools
+    $ module load FastQC/0.11.9
+
 Which fastqc?  
     
     $ which fastqc
@@ -38,7 +42,7 @@ What can it do?
 
 Want a GUI? It is also possible, but we want to avoid that from now on…  
 
-First test, simply run fastqc on the Kordia sp. files you coped above:  
+First test, simply run fastqc on the files you copied above:  
 
     $ fastqc *fastq 
 
@@ -51,16 +55,6 @@ Once samples are finished you can inspect and compare the results of the differe
 How long are the reads?  
 Did your own test of the number of sequences in the first file correspond to the fastqc report?   
 Based on this initial test, what kind of trimming would you suggest? Discuss a strategy with the teachers and the other students.   
-
-
-## Let's also do trimming and filtering on the transcriptome data we will use tomorrow.
-
-(Or, start the genome assembly process below first, THEN do this section while the assembly is running)
- 
-Make a new folder to hold the transcriptome data:  
-The files are located in the folder `/proj/data19/pierre/pipelines2018/RNAseq_data/` (*.fastq.gz files located in the subfolder called `data`, should be 23 files in total).   
-These samples are multiple replicates from an RNA-seq experiment with two different treatments.  
-Copy all of the contents of `/proj/data19/pierre/pipelines2018/RNAseq_data/` to your newly created folder and run fastqc on all of the fastq files.  
 
 
 ## We are now ready to start trimming our datasets.  
