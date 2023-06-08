@@ -54,7 +54,7 @@ BAM files actually consist of two major parts:
 
 1. The header (on top), which contains information about all the assembly that the data have been mapped to (lines starting with `@SQ`), and also information about the history of the file (every time the file is changed it is logged in the header, lines starting with `@PG`). The header can also contain metadata about the biological samples in the bam file, this is usually encoded in lines starting with `@RG` ("read group"), information supplied during the mapping step which can be very useful in downstream processing.
 
-2. The data, where each mapped read (and also unmapped reads, if not filtered out) takes up one line. 
+2. The data, where each mapped read (and also unmapped reads, if not filtered out) takes up one line. More about this further down!
 
 By default, `samtools view` skips the header and goes straight for the data, but sometimes it can be useful to examine the header. You can do this by adding the -H flag, which only prints out the header:
 
@@ -76,10 +76,12 @@ These lines can contain different pieces of information depending on the options
 NS500639:34:H3JYYBGX3:3:23402:4567:16872	256	MT100000_c0_g1_i1	96	0	13M	*	0	0 CACCATAGTAGTT AAAAAE6EAEEEA	AS:i:-1	XS:i:0	XN:i:0	XM:i:1	XO:i:0	XG:i:0	NM:i:1	MD:Z:8A4	YT:Z:UU	ZW:f:0
 ```
 
-[SAM file description](http://samtools.sourceforge.net/SAM1.pdf)
+Where the different columns stand for: 
+
+![Screenshot 2023-06-08 at 13 06 27](https://github.com/DeWitP/Bioinformatic_Pipelines/assets/12458812/fa5e4e2e-b19e-4dc5-b967-33ef178a1507)
+
+[Table from here](http://samtools.sourceforge.net/SAM1.pdf)
  
-
-
 
 ## 2. Execute the script by typing:
     
