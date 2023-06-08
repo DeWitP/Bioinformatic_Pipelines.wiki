@@ -2,7 +2,7 @@ Welcome to the Bioinformatic_Pipelines wiki! Here, you will find some of the exe
 
 ## Monday:
 
-[Exercises in remote computing and command-line interfaces](https://github.com/DeWitP/Bioinformatic_Pipelines/wiki/An-introduction-to-bioinformatic-pipelines-for-population-genomic-data-analysis)
+[Exercises in remote computing and command-line interfaces](https://github.com/DeWitP/Bioinformatic_Pipelines/wiki/Exercises-in-remote-computing-and-command-line-interfaces)
 
 ## Tuesday:
 
