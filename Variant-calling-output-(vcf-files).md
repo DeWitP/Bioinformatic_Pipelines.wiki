@@ -60,7 +60,7 @@ Now, examine your vcf output file from the herring mapping exercise earlier toda
 
 3. What is the range of the sequencing depth for the variants?
 
-## vcftools
+## Filtering
 
 As fun as it is to manually extract data from vcf files, it can be time-consuming. Therefore, we have software that can help us and simplify the task. One very useful such is [vcftools](https://vcftools.github.io/index.html). Check out all the options of the software with
 
@@ -70,13 +70,35 @@ You can filter variants for example based on SNP/genotype quality, depth, allele
 
     $ vcftools --vcf INPUTFILE.vcf --remove-filtered-all --max-missing 0.8  --min-alleles 2 --max-alleles 2 --recode --recode-INFO-all --out OUTPUTFILEPREFIX 
 
+Now, use vcftools to filter your vcf file, and see how many loci remain after (do each step consecutively):
+
+1. Filtering out non-biallelic loci
+
+2. Filtering our SNPs with QUAL < 30
+
+3. Filtering out loci with more than 20 % missing data
+
+4. Filtering out loci with a minor allele frequency < 0.1
+
+5. Remove all indels, keeping just SNPs
 
 
+## Output data
 
-vcftools --vcf final.recode.vcf --out IB14_Arcs_GATK_v1_SNPs --hardy
-vcftools --vcf final.recode.vcf --out IB14_Arcs_GATK_v1_SNPs --012
-vcftools --vcf final.recode.vcf --out IB14_Arcs_GATK_v1_SNPs --depth
-vcftools --vcf final.recode.vcf --out IB14_Arcs_GATK_v1_SNPs --site-mean-depth
-vcftools --vcf final.recode.vcf --out IB14_Arcs_GATK_v1_SNPs --het
-vcftools --vcf final.recode.vcf --out IB14_Arcs_GATK_v1_SNPs --missing-indv
+vcftools can also extract and summarize data from a vcf file in multiple ways. You already did Fst in the previous exercise, but you can also get information about linkage disequilibrium, deviations from Hardy-Weinberg equilibrium, or statistics about depth distributions. You can also output a genotype matrix that can be used in classical population genetics software such as GENEPOP.
 
+The general syntax for outputting stats from a vcf file is: 
+
+    $ vcftools --vcf INPUTFILE.vcf --out OUTPUTFILEPREFIX --OUTPUT_OPTION
+
+Use this tool to:
+
+1. Output a 012 genotype matrix.
+
+2. Calculate transition-transversion ratio as a function of SNP quality threshold
+
+3. Output Tajima's D along the chromosome with a window size of 10 KB
+
+4. Calculate the relatedness among individuals
+
+5. Calculate the inbreeding coefficient for each individual
