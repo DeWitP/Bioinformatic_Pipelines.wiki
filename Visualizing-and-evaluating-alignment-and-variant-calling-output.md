@@ -35,46 +35,19 @@ Picard tools: http://picard.sourceforge.net/ : Java-based programs for manipulat
 
 ## Exercise
 
-Before doing anything else, you will need to copy the data used in this exercise from `/proj/data19/pierre/pipelines2018/mapping/`. Make a new subdirectory in the directory you worked in yesterday, and copy both subfolders `data` and `scripts` there using the rsync command. During this exercise, you will be located in the `data` folder and call scripts which are located in the `scripts` folder. The assembly we will map our data to has been premade, and is located in a subfolder under `data`.
+In your previous exercise, you have created BAM files of resequencing data mapped to the herring genome, as well as a vcf file containing information about variants. We will now explore these files and see what they look like.
 
-Once you have copied the data, you will need to trim and clip them, just the same way that you trimmed the genomic data. Refer to yesterday's exercise if you did not have time to trim the files yesterday. NOTE: You can do multiple files at the same time using wild cards, and Trim Galore does support gzipped files, so `*.fastq.gz` should process all gzipped fastq files in the directory.
+First, connect to your interactive allocation on the compute node using `ssh`(or create a new allocation using `salloc`if the old one has expired), and then move into your directory where you have been working on the herring data.
 
-Make sure that before you start your analyses, you are logged in to one of the compute nodes using qlogin.
+Try viewing the top of one of your BAM files in the terminal by typing
 
-## 1.  Open the BWAaln.sh script in nano, by typing:
-    
-    $ nano ../scripts/BWAaln.sh
+`head FILENAME.bam`
 
-The default parameters are currently set as:
--n .01 -k 5 -l 30 -t 1
-You can change them to something else if you like. Note though that if you increase -t, you will need to request more cores from the server. 
 
-It is in many cases very useful to test the effects of the different parameters on the alignment. 
-Parameters that you can specify in bwa are:
 
--n NUM : Maximum edit distance if the value is INT, or the fraction of missing alignments given 2% uniform base error rate if FLOAT. In the latter case, the maximum edit distance is automatically chosen for different read lengths. [0.04] 
+BAM files cannot be opened with a text editor, 
 
--o INT : Maximum number of gap opens [1] 
 
--e INT : Maximum number of gap extensions, -1 for k-difference mode (disallowing long gaps) [-1] 
-
--d INT : Disallow a long deletion within INT bp towards the 3’-end [16] 
-
--i INT : Disallow an indel within INT bp towards the ends [5] 
-
--l INT : Take the first INT subsequence as seed. If INT is larger than the query sequence, seeding will be disabled. For long reads, this option is typically ranged from 25 to 35 for ‘-k 2’. [inf] 
-
--k INT : Maximum edit distance in the seed [2] 
-
--t INT : Number of threads (multi-threading mode) [1] 
-
--M INT : Mismatch penalty. BWA will not search for suboptimal hits with a score lower than (bestScore-misMsc). [3] 
-
--O INT : Gap open penalty [11] 
-
--E INT : Gap extension penalty [4] 
-
-The parameters that potentially can have the largest effects on the output (and the speed) are –n (maximum allowed mismatches), -l (size of the seed) and –k (maximum allowed mismatches in the seed). 
 
 ## 2. Execute the script by typing:
     
