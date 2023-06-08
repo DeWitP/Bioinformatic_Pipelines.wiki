@@ -6,7 +6,7 @@ Welcome to the Bioinformatic_Pipelines wiki! Here, you will find some of the exe
 
 ## Tuesday:
 
-[Quality Control of fastq data](https://github.com/DeWitP/Bioinformatic_Pipelines/wiki/Quality-Check-and-Assembly-of-short-read-data)
+[Quality Check of short read data](https://github.com/DeWitP/Bioinformatic_Pipelines/wiki/Quality-Check-of-short-read-data)
 
 ## Wednesday:
 
