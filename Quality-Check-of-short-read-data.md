@@ -83,5 +83,7 @@ This is one example how it might look (but check the help for trim_galore and ch
     $ trim_galore -q 20 -a AGATCGGAAGAG -a2 AGATCGGAAGAG --paired --length 50 --retain_unpaired FILE1.fastq.gz FILE2.fastq.gz
 
 
-Use fastqc on the resulting files to see what happened by comparing to the original files.  
+Use fastqc on the resulting files in the same way as described above to see what happened by comparing to the original files.
 (Trim galore might already have run this for you depending on the settings you used). 
+
+Have the issues been solved?
