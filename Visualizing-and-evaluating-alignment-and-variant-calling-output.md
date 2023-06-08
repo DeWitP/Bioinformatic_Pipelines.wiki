@@ -1,4 +1,4 @@
-# Mapping, read counts and visualization  
+# Visualizing and evaluating alignment and variant calling output
 
 ## Introduction
 
