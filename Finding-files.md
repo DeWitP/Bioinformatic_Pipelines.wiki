@@ -7,7 +7,7 @@ When you type a command in your shell, the computer will start looking for a pro
 ```bash
 [pierre@rackham3 ~]$ echo $PATH
 /sw/comp/python3/3.9.5/rackham/bin:/home/pierre/bin:/home/pierre/bin/vcftools/bin:/usr/lib64/qt-3.3/bin:/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/opt/puppetlabs/bin:/opt/thinlinc/bin:/sw/uppmax/bin
-[mtop@albiorix ~]$
+[pierre@rackham3 ~]$
 ````
 
 The output is a list of directories separated by colons (:). The computer will search each of them, in the order they occur, for a program with the name of the command typed and then run that program. This is what you'll see if no program with that name exists:
