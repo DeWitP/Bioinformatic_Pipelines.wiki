@@ -41,11 +41,11 @@ First, connect to your interactive allocation on the compute node using `ssh`(or
 
 Try viewing the top of one of your BAM files in the terminal by typing
 
-   $ head FILENAME.bam
+    $ head FILENAME.bam
 
 The screen outputs gibberish - this is because BAM files are binary encoded compressed files. In order to actually view the information at the top of the file, we need to use a program called `samtools view`, and then pipe the output to a `head` command.
 
-   $ samtools view FILENAME.bam | head
+    $ samtools view FILENAME.bam | head
 
 BAM files actually consist of two major parts: 
 
