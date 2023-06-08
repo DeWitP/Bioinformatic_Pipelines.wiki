@@ -49,14 +49,31 @@ The screen outputs gibberish - this is because BAM files are binary encoded comp
 
 BAM files actually consist of two major parts: 
 
-1. The header (on top), which contains information about all the assembly that the data have been mapped to, and also information about the history of the file (every time the file is changed it is logged in the header). 
+1. The header (on top), which contains information about all the assembly that the data have been mapped to (lines starting with @SQ), and also information about the history of the file (every time the file is changed it is logged in the header, lines starting with @PG). 
 
-2. The data, where each mapped read (and also unmapped reads, if not filtered out) takes up one line. These lines can contain different pieces of information depending on the options and software using to map, but a typical line looks like this:
+2. The data, where each mapped read (and also unmapped reads, if not filtered out) takes up one line. 
+
+By default, `samtools view` skips the header and goes straight for the data, but sometimes it can be useful to examine the header. You can do this by adding the -H flag, which only prints out the header:
+
+    $ samtools view -H FILENAME.bam
+
+Or, you can view the whole file by using the -h flag (be ready to cancel the job with CTRL-C!!):
+
+    $ samtools view -h FILENAME.bam
+
+The information about contignames in the header MUST match the contignames listed in the data part of the file, otherwise, there will be errors later! If you for some reason have mismatches between your header and your data, then you can replace the header using `samtools reheader`:
+
+    $ samtools reheader NEW_HEADER.sam IN.bam > OUT.bam
+
+
+
+These lines can contain different pieces of information depending on the options and software using to map, but a typical line looks like this:
 
 ```bash
 NS500639:34:H3JYYBGX3:3:23402:4567:16872	256	MT100000_c0_g1_i1	96	0	13M	*	0	0 CACCATAGTAGTT AAAAAE6EAEEEA	AS:i:-1	XS:i:0	XN:i:0	XM:i:1	XO:i:0	XG:i:0	NM:i:1	MD:Z:8A4	YT:Z:UU	ZW:f:0
 ```
 
+[SAM file description](http://samtools.sourceforge.net/SAM1.pdf)
  
 
 
