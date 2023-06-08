@@ -21,3 +21,9 @@ The last line of the header only has one #, and contains all the information abo
 A normal formatting of the data section of a vcf file contains the following columns:
 
 
+```bash
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO	FORMAT	SAMPLE1    SAMPLE2     SAMPLE3     SAMPLE4 ...
+```
+
+
+
