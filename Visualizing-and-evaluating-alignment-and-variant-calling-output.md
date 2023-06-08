@@ -33,7 +33,7 @@ Li, H, Ruan, J, Durbin, R. 2008. Mapping short DNA sequencing reads and calling 
 
 Picard tools: http://picard.sourceforge.net/ : Java-based programs for manipulation of .sam and .bam files.
 
-## Exercise
+## The SAM/BAM format:
 
 In your previous exercise, you have created BAM files of resequencing data mapped to the herring genome, as well as a vcf file containing information about variants. We will now explore these files and see what they look like.
 
@@ -68,7 +68,7 @@ The information about contignames in the header MUST match the contignames liste
 
     $ samtools reheader NEW_HEADER.sam IN.bam > OUT.bam
 
-
+## SAM/BAM data lines
 
 These lines can contain different pieces of information depending on the options and software using to map, but a typical line looks like this:
 
@@ -76,12 +76,44 @@ These lines can contain different pieces of information depending on the options
 NS500639:34:H3JYYBGX3:3:23402:4567:16872	256	MT100000_c0_g1_i1	96	0	13M	*	0	0 CACCATAGTAGTT AAAAAE6EAEEEA	AS:i:-1	XS:i:0	XN:i:0	XM:i:1	XO:i:0	XG:i:0	NM:i:1	MD:Z:8A4	YT:Z:UU	ZW:f:0
 ```
 
-Where the different columns stand for: 
+Where the first 11 columns are mandatory, and stand for [Table from here](http://samtools.sourceforge.net/SAM1.pdf): 
 
 ![Screenshot 2023-06-08 at 13 06 27](https://github.com/DeWitP/Bioinformatic_Pipelines/assets/12458812/fa5e4e2e-b19e-4dc5-b967-33ef178a1507)
 
-[Table from here](http://samtools.sourceforge.net/SAM1.pdf)
- 
+Additional columns are optional and depend on the mapping settings.
+
+Some of these column descriptions, like read name, sequence and phred-quality, contig names and mapping positions, are quite self-explanatory. The bit-wise flags and CIGAR strings are a bit more complicated, so we will focus on them!
+
+## Bit-wise flag
+
+The bit-wise flag contains a lot of information about the mapping, but it is encoded in binary code, so we first need to go through how that works. 
+
+In binary code, each digit can be a 0 or a 1, and the value of the 1 is determined by it's position. For each step moving from right to left, the value of the 1 doubles. This creates a unique combination of zeros and ones for each number which can be converted to the decimal system by just adding up the value of all the ones.
+
+![Screenshot 2023-06-08 at 13 51 42](https://github.com/DeWitP/Bioinformatic_Pipelines/assets/12458812/d17c7994-64a3-46d6-8da2-a4714148685f)
+
+Let's convert some decimal numbers to (12-digit) binary code:
+
+`   1 = 000000000001`
+`   3 = 000000000011`
+`   5 = 000000000101`
+`4095 = 111111111111`
+
+If we want to count higher than 4095, we need to add another digit.
+
+Now, time to practice conversions!
+
+`67 = ? `
+`152 = ?`
+`512 = ?`
+`514 = ?`
+`1023 = ?`
+`2000 = ?`
+
+![Screenshot 2023-06-08 at 13 41 40](https://github.com/DeWitP/Bioinformatic_Pipelines/assets/12458812/e15a01ed-9676-462e-90fc-a31b72a3280a)
+
+
+
 
 ## 2. Execute the script by typing:
     
