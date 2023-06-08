@@ -8,7 +8,11 @@ SAM files are very large text files, and are typically compressed using an algor
 
 In this exercise, we will explore SAM/BAM files and see what information they contain.
 
-We will then visualize the alignments in a browser called IGV, and also count the number of reads that map to each reference contig, data that could form the basis of a differential gene expression analysis (if the input data is RNASeq). BAM files can also be used to identify polymorphisms across a dataset.
+We will then visualize the alignments in a browser called IGV, and also count the number of reads that map to each reference contig, data that could form the basis of a differential gene expression analysis (if the input data is RNASeq) or a variant calling analysis. 
+
+Output of variant calling software is usually encoded in Variant Calling Format (VCF) files. These files contain information about all polymorphic loci in a dataset, along with quality scores, genotype information for indviduals used in the calling, and many different statistics. We will today also examine a vcf file.
+
+
 
 
 
@@ -16,6 +20,8 @@ We will then visualize the alignments in a browser called IGV, and also count th
 [SAM file description](http://samtools.sourceforge.net/SAM1.pdf)
 
 [SAMtools](http://samtools.sourceforge.net/samtools.shtml)
+
+[VCFtools](https://vcftools.github.io/index.html)
 
 Flicek, P, Birney, E. 2009. Sense from sequence reads: methods for alignment and assembly. Nature methods 6:S6-S12.
 
