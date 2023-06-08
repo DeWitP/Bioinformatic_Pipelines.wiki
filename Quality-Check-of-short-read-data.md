@@ -10,7 +10,7 @@ Use "salloc" to log in to one of the compute nodes as you learned yesterday.
 Before we start the actual quality check:  
 If you haven't done so already, make a folder under `/proj/pipelines_2023_data/nobackup` (give it the same name as your username) where you keep your own files.  
 
-In this assembly exercise we will use Illumina whole-genome data from a marine bivalve, just to showcase the steps used in quality control. The data is from paired-end sequencing, so each biological sample has two files with matching names, in which the read identifiers will also match each other in the best of worlds. There are 3 biological samples in the dataset (VAGS_20, VAGS_21 and VAGS_22).
+In this assembly exercise we will use Illumina whole-genome data from a marine bivalve, just to showcase the steps used in quality control. There are 3 biological samples in the dataset (VAGS_20, VAGS_21 and VAGS_22). The data is from paired-end sequencing, so each biological sample has two files with matching names, in which the read identifiers will also match each other in the best of worlds. 
 
 Create a directory called "QC_exercise" or something similar within your personal directory, and move into this folder. Then copy the data files to your directory, they are located in: `/proj/pipelines_2023_data/nobackup/QC_data`, and unzip them using `gunzip` like we did yesterday.
 
