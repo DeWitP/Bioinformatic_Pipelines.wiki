@@ -34,4 +34,49 @@ Where:
 * Column 9 - IMPORTANTLY - has information about how the following columns (the sample information) are structured.
 * Finally, columns 10+ contain sample-specific information, such as genotype likelihoods, probabilities, sequencing depths, allele depths, etc etc. The included statistics depend on the variant calling software settings.
 
+As an example, the fields in column 9 and 10 for one line (one variant) could look like this:
+
+```bash
+FORMAT                          SAMPLE1
+GT:AB:AD:DP:FA:GQ:MQ0:PL	0/1:0.55:550,450:1000:0.450:99:0:6120,0,410
+```
+
+Where we can see from column 9 that each information field is separated by a colon. In this case, the provided data for the sample in column 10 are: GT, AB, AD, DP, FA, GQ, MQ0 and PL. What these abbreviations mean can be found in pp. 5-6 [here](https://samtools.github.io/hts-specs/VCFv4.2.pdf).
+
+The most important piece of information can be the most probable genotype (the GT field), where 0/0 is a homozygote for the ref allele, a 1/1 is a homozygote for the alt allele, and 0/1 is a heterozygote. But equally important is the genotype quality field (phred scale) and the relative genotype probabilities (how sure are we that the most probable genotype is the true genotype?).
+
+## Exercise
+
+First, connect to your interactive allocation on the compute node using `ssh`(or create a new allocation using `salloc`if the old one has expired), and then move into your directory where you have been working on the herring data. You also need to load the required modules:
+
+    $ module load bioinfo-tools
+    $ module load vcftools/0.1.16
+
+Now, examine your vcf output file from the herring mapping exercise earlier today. By using a combination of `grep` and `head`, you can pull out the last line of the header and the first 50 variants in the file, save them to a new file, open it using `gedit` or `less -S`, and try to answer the following questions:
+
+1. Are all variants SNPs or are there also InDel variants in your vcf file?
+
+2. Which genotype fields are encoded in your vcf file? What do they mean? 
+
+3. What is the range of the sequencing depth for the variants?
+
+## vcftools
+
+As fun as it is to manually extract data from vcf files, it can be time-consuming. Therefore, we have software that can help us and simplify the task. One very useful such is [vcftools](https://vcftools.github.io/index.html). Check out all the options of the software with
+
+    $ man vcftools
+
+You can filter variants for example based on SNP/genotype quality, depth, allele frequency, missing data, heterozygote or Hardy-Weinberg bias, or you can exclude sets of individuals or loci in certain genomic regions. The general syntax for vcftools is (a simple example just excluding loci with more than 20 % missing data and non-biallelic loci):
+
+    $ vcftools --vcf INPUTFILE.vcf --remove-filtered-all --max-missing 0.8  --min-alleles 2 --max-alleles 2 --recode --recode-INFO-all --out OUTPUTFILEPREFIX 
+
+
+
+
+vcftools --vcf final.recode.vcf --out IB14_Arcs_GATK_v1_SNPs --hardy
+vcftools --vcf final.recode.vcf --out IB14_Arcs_GATK_v1_SNPs --012
+vcftools --vcf final.recode.vcf --out IB14_Arcs_GATK_v1_SNPs --depth
+vcftools --vcf final.recode.vcf --out IB14_Arcs_GATK_v1_SNPs --site-mean-depth
+vcftools --vcf final.recode.vcf --out IB14_Arcs_GATK_v1_SNPs --het
+vcftools --vcf final.recode.vcf --out IB14_Arcs_GATK_v1_SNPs --missing-indv
 
