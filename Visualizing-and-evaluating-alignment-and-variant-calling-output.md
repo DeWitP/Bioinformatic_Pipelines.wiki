@@ -103,12 +103,12 @@ If we want to count higher than 4095, we need to add another digit.
 
 Now, time to practice conversions!
 
-`67 = ? `
-`152 = ?`
-`512 = ?`
-`514 = ?`
-`1023 = ?`
-`2000 = ?`
+`256 = ? `
+`272 = ?`
+`16 = ?`
+`4 = ?`
+`89 = ?`
+`99 = ?`
 
 
 Why are we doing this, you might wonder? Well, to computers, the ones and zeroes can also act as flags, where a 0 means "no" and a 1 means "yes". This is the case for the bit-wise flags, they are encoded as follows:
@@ -116,7 +116,35 @@ Why are we doing this, you might wonder? Well, to computers, the ones and zeroes
 
 ![Screenshot 2023-06-08 at 13 41 40](https://github.com/DeWitP/Bioinformatic_Pipelines/assets/12458812/e15a01ed-9676-462e-90fc-a31b72a3280a)
 
+Now, take your binary numbers that you converted above and plug them into the table. These are all fairly common flag numbers. What do they say about the read mappings? ("Multiple segments" in the mapping refers to read pairs). 
 
+Using this information, you can now use the flag status to filter the SAM/BAM file. Try these little exercises:
+
+1. Count how many alignments you have in your BAM file, using a combination of `samtools view` and `wc` (word count). Read the manual if you are not familiar with the command! 
+
+2. Count how many of the alignments in the file are "secondary" (i.e. are due to a read which is mapping to multiple locations) 
+
+HINT: You can pipe the output from `samtools view` to `cut -f 2` to only output the second column of the file, and then `grep` that output for the flag of interest..
+
+3. Count how many of the reads have been flagged as PCR or optical duplicates
+
+4. Count how many unmapped reads there are in the BAM file. 
+
+## CIGAR strings
+
+The CIGAR string (column 6) gives information about how the alignment to the references looks like in terms of mismatches, InDels, alignment errors etc. The different options are shown in the table below:
+
+![Screenshot 2023-06-08 at 14 44 04](https://github.com/DeWitP/Bioinformatic_Pipelines/assets/12458812/70f68ab7-f857-4fa6-bdd0-378def39a60d)
+
+For each base in the alignment (in the order of chromosomal position, something to think about if the read is mapping to the reverse strand), the status of the alignment is noted in the CIGAR string.
+
+As an example (from the SAM manual), these alignments: 
+
+![Screenshot 2023-06-08 at 14 46 10](https://github.com/DeWitP/Bioinformatic_Pipelines/assets/12458812/8997c24d-3a24-46a9-9044-106d95b28470)
+
+Would result in the following CIGAR strings:
+
+![Screenshot 2023-06-08 at 14 46 44](https://github.com/DeWitP/Bioinformatic_Pipelines/assets/12458812/5f249e85-1887-4a84-b68f-dadda66e59d2)
 
 
 ## 2. Execute the script by typing:
