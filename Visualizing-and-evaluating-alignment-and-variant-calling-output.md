@@ -52,7 +52,7 @@ The screen outputs gibberish - this is because BAM files are binary encoded comp
 
 BAM files actually consist of two major parts: 
 
-1. The header (on top), which contains information about all the assembly that the data have been mapped to (lines starting with @SQ), and also information about the history of the file (every time the file is changed it is logged in the header, lines starting with @PG). The header can also contain metadata about the biological samples in the bam file, this is usually encoded in lines starting with @RG ("read group"), information supplied during the mapping step which can be very useful in downstream processing.
+1. The header (on top), which contains information about all the assembly that the data have been mapped to (lines starting with `@SQ`), and also information about the history of the file (every time the file is changed it is logged in the header, lines starting with `@PG`). The header can also contain metadata about the biological samples in the bam file, this is usually encoded in lines starting with `@RG` ("read group"), information supplied during the mapping step which can be very useful in downstream processing.
 
 2. The data, where each mapped read (and also unmapped reads, if not filtered out) takes up one line. 
 
