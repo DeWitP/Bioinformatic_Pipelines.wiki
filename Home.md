@@ -10,4 +10,4 @@ Welcome to the Bioinformatic_Pipelines wiki! Here, you will find some of the exe
 
 ## Wednesday:
 
-[Visualizing and evaluating alignment and variant calling output](https://github.com/DeWitP/Bioinformatic_Pipelines/wiki/Mapping,-counts-and-visualization)
+[Visualizing and evaluating alignment and variant calling output](https://github.com/DeWitP/Bioinformatic_Pipelines/wiki/Visualizing-and-evaluating-alignment-and-variant-calling-output)
