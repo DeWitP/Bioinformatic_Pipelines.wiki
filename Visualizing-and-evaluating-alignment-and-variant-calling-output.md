@@ -2,19 +2,20 @@
 
 ## Introduction
 
-Mapping refers to the process of aligning short reads to a reference sequence, whether the reference is a complete genome, transcriptome, or a de novo genome/transcriptome assembly. There are numerous programs that have been developed to map reads to a reference sequence that vary in their algorithms and therefore speed (see Flicek and Birney 2009 and references therein). The program that we will utilize is called BWA (Li and Durbin 2009).  It uses a Burrow’s Wheeler Transform method that results in much faster processing than the first wave of programs that used a hash-based algorithm such as MAQ (Li et al. 2008). The goal of mapping is to create an alignment file also known as a Sequence/Alignment Map (SAM) file for each of your samples. This SAM file will contain one line for each of the reads in your sample denoting the reference sequence (genes, contigs, or gene regions) to which it maps, the position in the reference sequence, and a Phred-scaled quality score of the mapping, among other details (Li et al. 2009). We will then use the SAM files to visualize the alignment in a browser called IGV, and also count the number of reads that map to each reference contig, data that could form the basis of a differential gene expression analysis. BAM files can also be used to identify polymorphisms across a dataset.
+Mapping refers to the process of aligning short reads to a reference sequence, whether the reference is a complete genome, transcriptome, or a de novo genome/transcriptome assembly. There are numerous programs that have been developed to map reads to a reference sequence that vary in their algorithms and therefore speed (see Flicek and Birney 2009 and references therein). The goal of mapping is to create an alignment file also known as a Sequence/Alignment Map (SAM) file for each of your samples. This SAM file will contain one line for each of the reads in your sample denoting the reference sequence (genes, contigs, or gene regions) to which it maps, the position in the reference sequence, and a Phred-scaled quality score of the mapping, among other details (Li et al. 2009).
 
-There are several parameters that can be defined for the alignment process, including: the number of differences allowed between reference and query (-n), the length (-l) and number of differences allowed in the seed (-k), the number allowed and penalty for gap openings (-o, -O), and the number and penalty for gap extensions (-e, -E). Changing these parameters will change the number and quality of reads that map to reference and the time it takes to complete mapping a sample. For a complete list of the parameters and their default values go to [the bwa manual](http://bio-bwa.sourceforge.net/bwa.shtml). 
+SAM files are very large text files, and are typically compressed using an algorithm to smaller, binary encoded, files called BAM files.
+
+In this exercise, we will explore SAM/BAM files and see what information they contain.
+
+We will then visualize the alignments in a browser called IGV, and also count the number of reads that map to each reference contig, data that could form the basis of a differential gene expression analysis (if the input data is RNASeq). BAM files can also be used to identify polymorphisms across a dataset.
 
 
-We will map the reads from each of your trimmed and clipped FASTQ files to the de novo reference assembly that you have just created. Specifically, we will 1) create an index for the reference assembly (just once), which will help the aligner (and other downstream software) to quickly scan the reference, 2) for each sample, map reads to the reference assembly, and 3) convert the resulting file into the SAM file format and append “read group” names to the SAM file for each sample. Steps 2 and 3 are “piped,” or put together feeding the output of one program in as the input for the next program. The read groups, which can have the same names as your sample names, will be appended to each file and will become critical for downstream SNP detection analyses. The read group name in each SAM file connects reads back to individual samples after files have been merged for SNP detection. All of the above steps for all samples can be “batch” processed at once by editing the bash script `BWAaln.sh`. We then want to remove all duplicate reads, for which we need to use the `MarkDuplicates` program from the software package “Picard”. Picard uses the binary equivalent of SAM files, BAM, as input, so first we need to convert the files using SAMtools. These steps are performed by the `convert_to_BAM_and_dedup.sh` bash script.
 
 ## Resources
-Burrows-Wheeler Aligner (BWA) – available at: http://bio-bwa.sourcefourge.net
+[SAM file description](http://samtools.sourceforge.net/SAM1.pdf)
 
-SAM file description - http://samtools.sourceforge.net/SAM1.pdf
-
-SAMtools - http://samtools.sourceforge.net/samtools.shtml
+[SAMtools](http://samtools.sourceforge.net/samtools.shtml)
 
 Flicek, P, Birney, E. 2009. Sense from sequence reads: methods for alignment and assembly. Nature methods 6:S6-S12.
 
