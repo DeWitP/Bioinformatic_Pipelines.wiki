@@ -110,6 +110,10 @@ Now, time to practice conversions!
 `1023 = ?`
 `2000 = ?`
 
+
+Why are we doing this, you might wonder? Well, to computers, the ones and zeroes can also act as flags, where a 0 means "no" and a 1 means "yes". This is the case for the bit-wise flags, they are encoded as follows:
+
+
 ![Screenshot 2023-06-08 at 13 41 40](https://github.com/DeWitP/Bioinformatic_Pipelines/assets/12458812/e15a01ed-9676-462e-90fc-a31b72a3280a)
 
 
