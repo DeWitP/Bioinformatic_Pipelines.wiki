@@ -37,7 +37,10 @@ Picard tools: http://picard.sourceforge.net/ : Java-based programs for manipulat
 
 In your previous exercise, you have created BAM files of resequencing data mapped to the herring genome, as well as a vcf file containing information about variants. We will now explore these files and see what they look like.
 
-First, connect to your interactive allocation on the compute node using `ssh`(or create a new allocation using `salloc`if the old one has expired), and then move into your directory where you have been working on the herring data.
+First, connect to your interactive allocation on the compute node using `ssh`(or create a new allocation using `salloc`if the old one has expired), and then move into your directory where you have been working on the herring data. You also need to load the required modules:
+
+    $ module load bioinfo-tools
+    $ module load samtools/1.17
 
 Try viewing the top of one of your BAM files in the terminal by typing
 
