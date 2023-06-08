@@ -44,7 +44,7 @@ Want a GUI? It is also possible, but we want to avoid that from now on…
 
 First test, simply run fastqc on the files you copied above:  
 
-    $ fastqc *fastq 
+    $ fastqc *fq 
 
 Check what happened. Copy the resulting *.zip files to your local computer. Unzip them and inspect the results. 
 
