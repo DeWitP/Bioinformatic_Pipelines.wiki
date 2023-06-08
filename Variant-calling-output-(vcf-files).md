@@ -22,7 +22,7 @@ A normal formatting of the data section of a vcf file contains the following col
 
 
 ```bash
-#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO	FORMAT	SAMPLE1    SAMPLE2     SAMPLE3     SAMPLE4 ...
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO	FORMAT	SAMPLE1	SAMPLE2	SAMPLE3	SAMPLE4	...
 ```
 
 
