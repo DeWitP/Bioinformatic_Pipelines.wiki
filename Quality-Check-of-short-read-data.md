@@ -80,8 +80,10 @@ Have a look at the different options available for trim_galore:
 
 This is one example how it might look (but check the help for trim_galore and change things if you like and also make sure to give the correct file names):
 
-    $ trim_galore -q 20 -a AGATCGGAAGAG -a2 AGATCGGAAGAG --paired --length 50 --retain_unpaired FILE1.fastq.gz FILE2.fastq.gz
+    $ trim_galore -q 20 -a AGATCGGAAGAG -a2 AGATCGGAAGAG --paired --length 50 --clip_R1 6 --clip_R2 6 --retain_unpaired FILE1.fastq.gz FILE2.fastq.gz
 
+
+Note that the first 12 bases of the adapter sequence for the Nextera Transposase is: CTGTCTCTTATA .
 
 Use fastqc on the resulting files in the same way as described above to see what happened by comparing to the original files.
 (Trim galore might already have run this for you depending on the settings you used). 
