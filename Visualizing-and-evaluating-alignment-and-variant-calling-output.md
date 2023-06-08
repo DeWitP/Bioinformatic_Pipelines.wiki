@@ -43,9 +43,20 @@ Try viewing the top of one of your BAM files in the terminal by typing
 
 `head FILENAME.bam`
 
+The screen outputs gibberish - this is because BAM files are binary encoded compressed files. In order to actually view the information at the top of the file, we need to use a program called `samtools view`, and then pipe the output to a `head` command.
+
+`samtools view FILENAME.bam | head`
+
+BAM files actually consist of two major parts: 
+
+1. The header (on top), which contains information about all the assembly that the data have been mapped to, and also information about the history of the file (every time the file is changed it is logged in the header). 
+
+2. The data, where each mapped read (and also unmapped reads, if not filtered out) takes up one line. These lines can contain different pieces of information depending on the options and software using to map, but a typical line looks like this:
+
+`NS500639:34:H3JYYBGX3:3:23402:4567:16872	256	MT100000_c0_g1_i1	96	0	13M	*	0	0	CACCATAGTAGTT	AAAAAE6EAEEEA	AS:i:-1	XS:i:0	XN:i:0	XM:i:1	XO:i:0	XG:i:0	NM:i:1	MD:Z:8A4	YT:Z:UU	ZW:f:0`
 
 
-BAM files cannot be opened with a text editor, 
+ 
 
 
 
