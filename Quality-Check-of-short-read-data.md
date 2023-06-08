@@ -10,9 +10,9 @@ Use "salloc" to log in to one of the compute nodes as you learned yesterday.
 Before we start the actual quality check:  
 If you haven't done so already, make a folder under `/proj/pipelines_2023_data/nobackup` (give it the same name as your username) where you keep your own files.  
 
-In this assembly exercise we will use Illumina RNA-Seq data from a marine crustacean, just to showcase the steps used in quality control.
+In this assembly exercise we will use Illumina whole-genome data from a marine bivalve, just to showcase the steps used in quality control. The data is from paired-end sequencing, so each biological sample has two files with matching names, in which the read identifiers will also match each other in the best of worlds.
 
-Create a directory called "QC_exercise" or something similar, and move into this folder. Then copy the data files to your directory, they are located in: `/proj/pipelines_2023_data/nobackup/RNAseq_data`, and unzip them using `gunzip` like we did yesterday.
+Create a directory called "QC_exercise" or something similar, and move into this folder. Then copy the data files to your directory, they are located in: `/proj/pipelines_2023_data/nobackup/QC_data`, and unzip them using `gunzip` like we did yesterday.
 
 Check the sizes of the files, and also count the number of sequences in each of them.  
 
@@ -87,3 +87,5 @@ Use fastqc on the resulting files in the same way as described above to see what
 (Trim galore might already have run this for you depending on the settings you used). 
 
 Have the issues been solved?
+
+Finally, examine the paired and unpaired output files. How many of the trimmed reads still have pair mates? How many reads are unpaired?
