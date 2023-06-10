@@ -121,7 +121,9 @@ HINT: You can pipe the output from `samtools view` to `cut -f 2` to only output 
 
 3. Count how many of the reads have been flagged as PCR or optical duplicates
 
-4. Count how many unmapped reads there are in the BAM file. 
+4. Count how many unmapped reads there are in the BAM file.
+
+Now that we understand how the flags work, we can use a cheat sheet to quickly learn all about a mapping. On [this interactive website](https://www.samformat.info/sam-format-flag) you can type in any decimal number and see which flags are set to 1. 
 
 ## CIGAR strings
 
