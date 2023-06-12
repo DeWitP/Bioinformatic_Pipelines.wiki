@@ -4,7 +4,7 @@
 1. [The most important command to learn](https://github.com/DeWitP/Bioinformatic_Pipelines/wiki/The-most-important-command-to-learn)
 1. [Finding files](https://github.com/DeWitP/Bioinformatic_Pipelines/wiki/Finding-files)
 1. [File permissions](https://github.com/DeWitP/Bioinformatic_Pipelines/wiki/File-permissions)
-1. [Moving and copying data](https://github.com/DeWitP/Bioinformatic_Pipelines/wiki/Moving-data)
+1. [Moving and copying data](https://github.com/DeWitP/Bioinformatic_Pipelines/wiki/Copying-and-moving-data)
 1. [Handling large text files](https://github.com/DeWitP/Bioinformatic_Pipelines/wiki/Viewing-and-modifying-large-text-files-(head,-tail,-cat-and-grep))
 1. [More exercises with fastq files](https://github.com/DeWitP/Bioinformatic_Pipelines/wiki/More-bash-exercises-with-fastq-files)
 1. [Bash scripting I](https://github.com/DeWitP/Bioinformatic_Pipelines/wiki/Bash-scripting-I)
