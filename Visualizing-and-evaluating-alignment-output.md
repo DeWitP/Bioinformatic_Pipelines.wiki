@@ -125,7 +125,7 @@ HINT: You can pipe the output from `samtools view` to `cut -f 2` to only output 
 
 5. Plot the distribution of flags in your bam file using csvtk:
 
-    $ samtools view FILENAME.bam | csvtk plot hist -t -C = --xlab "Flag number" --ylab "Count (n)" --title "Bitwise flag distribution" -f 2 --ignore-illegal-row | display
+     $ samtools view FILENAME.bam | csvtk plot hist -t -C = --xlab "Flag number" --ylab "Count (n)" --title "Bitwise flag distribution" -f 2 --ignore-illegal-row | display
 
 Now that we understand how the flags work, we can use a cheat sheet to quickly learn all about a mapping. On [this interactive website](https://www.samformat.info/sam-format-flag) you can type in any decimal number and see which flags are set to 1. 
 
