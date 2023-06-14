@@ -52,7 +52,7 @@ First, connect to your interactive allocation on the compute node using `ssh`(or
     $ module load bioinfo-tools
     $ module load vcftools/0.1.16
 
-Now, examine your vcf output file from the herring mapping exercise earlier today. By using a combination of `grep` and `head`, you can pull out the last line of the header and the first 50 variants in the file, save them to a new file, open it using `gedit` or `less -S`, and try to answer the following questions:
+Now, examine one of your vcf output files from the herring mapping exercise earlier today. By using a combination of `grep` and `head`, you can pull out the last line of the header and the first 50 variants in the file, save them to a new file, open it using `gedit` or `less -S`, and try to answer the following questions:
 
 1. Are all variants SNPs or are there also InDel variants in your vcf file?
 
